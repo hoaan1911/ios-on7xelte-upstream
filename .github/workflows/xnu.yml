@@ -65,13 +65,6 @@ jobs:
           fi
           ls dxb/patches
 
-      - name: Embed on7put payload (GPU libs)
-        run: |
-          python3 tools/on7put-payload.py dxb/xnu/bsd/kern/on7put_payload.h "gpu-$(git rev-parse --short HEAD)" \
-            /usr/local/bin/libon7gl.dylib=gpu/bin/libon7gl.dylib,0755,z \
-            /usr/lib/libOSMesa.8.dylib=gpu/lib/libOSMesa.8.dylib,0755,z
-          ls -la dxb/xnu/bsd/kern/on7put_payload.h
-
       - name: Deps
         run: |
           brew install jq gum bash cmake ninja
